@@ -51,7 +51,7 @@ if (interface_exists(iUserProfileTabContentExtension::class)) {
 		{
 			$sUserId = UserRights::GetUserId();
 			/** @var MFAUserSettingsTOTPApp $oUserSettings */
-			$this->oMFAUserSettings = MFAUserSettingsService::GetInstance()->GetMFAUserSettings($sUserId, MFAUserSettingsTOTPApp::Class);
+			$this->oMFAUserSettings = MFAUserSettingsService::GetInstance()->GetMFAUserSettings($sUserId, MFAUserSettingsTOTPApp::class);
 
 			$sRet = MFATOTPService::GetInstance()->ValidateCode($this->oMFAUserSettings);
 			switch ($sRet) {

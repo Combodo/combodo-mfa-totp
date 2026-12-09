@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright   Copyright (C) 2010-2024 Combodo SARL
  * @license     http://opensource.org/licenses/AGPL-3.0
@@ -10,7 +11,7 @@ use utils;
 
 class MFATOTPHelper
 {
-	const MODULE_NAME = 'combodo-mfa-totp';
+	public const MODULE_NAME = 'combodo-mfa-totp';
 
 	private static MFATOTPHelper $oInstance;
 

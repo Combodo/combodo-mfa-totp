@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Localized data
  *
@@ -6,7 +7,7 @@
  * @license     http://opensource.org/licenses/AGPL-3.0
  */
 
-Dict::Add('EN US', 'English', 'English', array(
+Dict::Add('EN US', 'English', 'English', [
 	'MFA:login:switch:label:MFAUserSettingsTOTPApp' => 'Use authenticator app',
 	'MFA:login:switch:label:MFAUserSettingsTOTPMail' => 'Send verification code by email',
 	'combodo-mfa-totp/Operation:MFATOTPMailConfig/Title' => 'Configure MFA by email',
@@ -77,4 +78,4 @@ Dict::Add('EN US', 'English', 'English', array(
 
 	'Class:MFAUserSettingsTOTPMail' => 'Email',
 	'Class:MFAUserSettingsTOTPMail/Attribute:email' => 'Email',
-));
+]);

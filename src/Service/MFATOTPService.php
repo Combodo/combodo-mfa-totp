@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright   Copyright (C) 2010-2024 Combodo SARL
  * @license     http://opensource.org/licenses/AGPL-3.0
@@ -94,22 +95,28 @@ class MFATOTPService
 		try {
 			$sCode = utils::ReadPostedParam('totp_code', 0, utils::ENUM_SANITIZATION_FILTER_INTEGER);
 			if ($sCode === 0) {
-				MFABaseLog::Debug("TOTP code validation : no 'totp_code' received", null,
+				MFABaseLog::Debug(
+					"TOTP code validation : no 'totp_code' received",
+					null,
 					[
 						'class' => get_class($oMFAUserSettings),
 						'user_id' => $oMFAUserSettings->Get('user_id'),
-					]);
+					]
+				);
 
 				return self::NO_CODE;
 			}
 
 			MFABaseHelper::GetInstance()->ValidateTransactionId();
 			if ($sCode === false) {
-				MFABaseLog::Debug("TOTP code validation : invalid 'totp_code' received (sanitization)", null,
+				MFABaseLog::Debug(
+					"TOTP code validation : invalid 'totp_code' received (sanitization)",
+					null,
 					[
 						'class' => get_class($oMFAUserSettings),
 						'user_id' => $oMFAUserSettings->Get('user_id'),
-					]);
+					]
+				);
 
 				return self::WRONG_CODE;
 			}
@@ -118,20 +125,26 @@ class MFATOTPService
 			$sRealCode = $oTOTPService->GetCode();
 
 			if ($sRealCode === $sCode) {
-				MFABaseLog::Debug("TOTP code validation : correct 'totp_code' received", null,
+				MFABaseLog::Debug(
+					"TOTP code validation : correct 'totp_code' received",
+					null,
 					[
 						'class' => get_class($oMFAUserSettings),
 						'user_id' => $oMFAUserSettings->Get('user_id'),
-					]);
+					]
+				);
 
 				return self::CODE_OK;
 			}
 
-			MFABaseLog::Debug("TOTP code validation : wrong 'totp_code' received", null,
+			MFABaseLog::Debug(
+				"TOTP code validation : wrong 'totp_code' received",
+				null,
 				[
 					'class' => get_class($oMFAUserSettings),
 					'user_id' => $oMFAUserSettings->Get('user_id'),
-				]);
+				]
+			);
 
 			return self::WRONG_CODE;
 		} catch (MFABaseException $e) {

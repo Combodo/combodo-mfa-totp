@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright   Copyright (C) 2010-2023 Combodo SARL
  * @license     http://opensource.org/licenses/AGPL-3.0
@@ -71,10 +72,14 @@ class OTPService
 	 */
 	private function GetTotp(): TOTP
 	{
-		$oTotp = TOTP::create($this->oMFAUserSettings->Get('secret'),
+		$oTotp = TOTP::create(
+			$this->oMFAUserSettings->Get('secret'),
 			$this->oMFAUserSettings->Get('code_validity'),
-			TOTP::DEFAULT_DIGEST, TOTP::DEFAULT_DIGITS,
-			$this->oMFAUserSettings->Get('epoch'), new InternalClock());
+			TOTP::DEFAULT_DIGEST,
+			TOTP::DEFAULT_DIGITS,
+			$this->oMFAUserSettings->Get('epoch'),
+			new InternalClock()
+		);
 
 		if ($this->oMFAUserSettings instanceof MFAUserSettingsTOTPApp) {
 			$this->sLabel = $this->oMFAUserSettings->Get('user_id_friendlyname');

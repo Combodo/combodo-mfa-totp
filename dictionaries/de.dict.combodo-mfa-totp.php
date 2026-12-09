@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Localized data
  *
@@ -7,7 +8,7 @@
  * @author      Lars Kaltefleiter <lars.kaltefleiter@itomig.de>
  */
 
-Dict::Add('DE DE', 'German', 'Deutsch', array(
+Dict::Add('DE DE', 'German', 'Deutsch', [
 	'MFA:login:switch:label:MFAUserSettingsTOTPApp' => 'Authenticator-App verwenden',
 	'MFA:login:switch:label:MFAUserSettingsTOTPMail' => 'Bestätigungscode per E-Mail senden',
 	'combodo-mfa-totp/Operation:MFATOTPMailConfig/Title' => 'Multi-Faktor-Authentifizierung per E-Mail konfigurieren',
@@ -65,20 +66,20 @@ Dict::Add('DE DE', 'German', 'Deutsch', array(
 	'MFATOTP:Mail:CodeValidation:explain' => 'Code per E-Mail überprüfen',
 
 	'MFATOTP:Mail:EmailSubject' => '%1$s - Anmeldecode. Gültig bis %3$s',
-    'MFATOTP:Mail:EmailBody' => '<body><p>Der Code, um sich bei %1$s als %2$s anzumelden, lautet</p><strong>%4$s</strong><p></p><p>Dieser Code ist gültig bis %3$s</p><p>Falls Sie nicht versuchen, sich bei %1$s anzumelden, wenden Sie sich bitte an Ihren Administrator.</p>',
+	'MFATOTP:Mail:EmailBody' => '<body><p>Der Code, um sich bei %1$s als %2$s anzumelden, lautet</p><strong>%4$s</strong><p></p><p>Dieser Code ist gültig bis %3$s</p><p>Falls Sie nicht versuchen, sich bei %1$s anzumelden, wenden Sie sich bitte an Ihren Administrator.</p>',
 
-    'MFATOTP:Error:SendMailFailed' => 'Fehler: Das Senden des MFA-E-Mails für den Code ist fehlgeschlagen. Bitte überprüfen Sie die SMTP-Konfiguration.',
-    'MFATOTP:Error:ConfigurationFailed' => 'Fehler: Die Konfiguration der MFA-App ist fehlgeschlagen.',
-    'MFATOTP:Error:SaveSettingsFailed' => 'Fehler: Das Speichern der MFA-Einstellungen ist fehlgeschlagen (wahrscheinlich eine ungültige E-Mail)',
+	'MFATOTP:Error:SendMailFailed' => 'Fehler: Das Senden des MFA-E-Mails für den Code ist fehlgeschlagen. Bitte überprüfen Sie die SMTP-Konfiguration.',
+	'MFATOTP:Error:ConfigurationFailed' => 'Fehler: Die Konfiguration der MFA-App ist fehlgeschlagen.',
+	'MFATOTP:Error:SaveSettingsFailed' => 'Fehler: Das Speichern der MFA-Einstellungen ist fehlgeschlagen (wahrscheinlich eine ungültige E-Mail)',
 
 	'Class:MFAUserSettingsTOTP' => 'TOTP basierte Multi-Faktor-Authentifizierung',
-    'Class:MFAUserSettingsTOTP/Attribute:secret' => 'Secret',
-    'Class:MFAUserSettingsTOTP/Attribute:code_validity' => 'Code-Gültigkeit',
-    'Class:MFAUserSettingsTOTP/Attribute:epoch' => 'Startdatum für die Berechnung des Codes',
-    'Class:MFAUserSettingsTOTP/Attribute:epoch+' => 'In Sekunden seit dem 1. Januar 1970',
+	'Class:MFAUserSettingsTOTP/Attribute:secret' => 'Secret',
+	'Class:MFAUserSettingsTOTP/Attribute:code_validity' => 'Code-Gültigkeit',
+	'Class:MFAUserSettingsTOTP/Attribute:epoch' => 'Startdatum für die Berechnung des Codes',
+	'Class:MFAUserSettingsTOTP/Attribute:epoch+' => 'In Sekunden seit dem 1. Januar 1970',
 
 	'Class:MFAUserSettingsTOTPApp' => 'TOTP via App',
 
 	'Class:MFAUserSettingsTOTPMail' => 'TOTP via Email',
 	'Class:MFAUserSettingsTOTPMail/Attribute:email' => 'Email',
-));
+]);

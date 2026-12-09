@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright   Copyright (C) 2010-2024 Combodo SARL
  * @license     http://opensource.org/licenses/AGPL-3.0
@@ -43,11 +44,13 @@ class MFATOTPMailService
 		return static::$oInstance;
 	}
 
-	public function GetEmail(): Email {
+	public function GetEmail(): Email
+	{
 		return $this->oEmail;
 	}
 
-	public function SetEmail(Email $oEmail): void {
+	public function SetEmail(Email $oEmail): void
+	{
 		$this->oEmail = $oEmail;
 	}
 
