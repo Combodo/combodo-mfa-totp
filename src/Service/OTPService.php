@@ -9,6 +9,7 @@ namespace Combodo\iTop\MFATotp\Service;
 use Combodo\iTop\MFATotp\QRCode\QRCode;
 use MFAUserSettingsTOTP;
 use MFAUserSettingsTOTPApp;
+use OTPHP\InternalClock;
 use OTPHP\TOTP;
 
 class OTPService
@@ -73,7 +74,7 @@ class OTPService
 		$oTotp = TOTP::create($this->oMFAUserSettings->Get('secret'),
 			$this->oMFAUserSettings->Get('code_validity'),
 			TOTP::DEFAULT_DIGEST, TOTP::DEFAULT_DIGITS,
-			$this->oMFAUserSettings->Get('epoch'));
+			$this->oMFAUserSettings->Get('epoch'), new InternalClock());
 
 		if ($this->oMFAUserSettings instanceof MFAUserSettingsTOTPApp) {
 			$this->sLabel = $this->oMFAUserSettings->Get('user_id_friendlyname');
