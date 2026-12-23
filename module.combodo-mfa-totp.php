@@ -6,7 +6,7 @@
 
 SetupWebPage::AddModule(
 	__FILE__, // Path to the current file, all other file names are relative to the directory containing this file
-	'combodo-mfa-totp/1.0.4',
+	'combodo-mfa-totp/1.0.5',
 	[
 		// Identification
 		//
